@@ -32,10 +32,94 @@ html.phone-portrait #app.phone-sideways header{position:absolute;top:0;left:0;wi
 html.phone-portrait #app.phone-sideways #hint,html.phone-portrait #app.phone-sideways #status{font-size:11px;min-height:12px}
 html.phone-portrait #app.phone-sideways #brand h1{font-size:34px}html.phone-portrait #app.phone-sideways #brand svg{width:48px;height:48px}
 html.phone-portrait #app.phone-sideways #sizeForm input{font-size:30px}
-#app.desktop-ui #dial{display:none!important}#app.desktop-ui.home-desktop,#app.desktop-ui.desktop-size{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "work"}#desktopStart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px auto 0;width:min(440px,100%)}#desktopStart button{background:#203732;border:1px solid #49665d;border-radius:12px;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:22px;color:#e5f4ef}#desktopStart button:hover{background:#35534c;border-color:#bce7d8}#desktopStart svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.5}#desktopStart small{font-size:12px;font-weight:400;color:#a4beb6;line-height:1.4}#app.desktop-ui #confirmSize{width:auto;min-width:90px;padding:0 16px;border-radius:7px;font-size:14px;background:#35534c}#app.desktop-ui header{padding-right:120px}#app.desktop-ui #sizeForm{width:min(460px,100%)}#app.desktop-ui #sizeForm .measure{border:1px solid #49665d;border-radius:8px;padding:12px;background:#203732}#app.desktop-ui #sizeForm label.selected .measure{border:1px solid #bce7d8}#app.desktop-ui #sizeForm input{appearance:auto;-moz-appearance:auto;text-align:center}#app.desktop-ui #sizeForm input::-webkit-inner-spin-button,#app.desktop-ui #sizeForm input::-webkit-outer-spin-button{-webkit-appearance:auto}#app.desktop-ui #sizeForm .times{margin-top:24px}@media(max-width:760px){#app.desktop-ui{grid-template-columns:126px minmax(0,1fr) 126px}#app.desktop-ui .desktop-panel:not([hidden]){padding:10px 7px}#app.desktop-ui .desktop-panel button{font-size:11px;padding:5px}#app.desktop-ui #workspace{padding:8px}}</style></head><body><main id="app"><header><span id="title"></span><span style="font-size:12px;color:#a4beb6">v0.25</span></header><aside id="desktopLeft" class="desktop-panel" hidden></aside><aside id="desktopRight" class="desktop-panel" hidden></aside><section id="workspace"><div id="brand"><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#b2d8cf" stroke-width="2.5"><path d="M25 9H9v16M39 9h16v16M55 39v16H39M25 55H9V39"/><path d="M19 43L32 19l13 24M24 34h16"/></svg><h1>ArtFrame</h1><p>Artwork photography & documentation</p><div id="desktopStart" hidden></div></div><form id="sizeForm" hidden><h2>Artwork size</h2><p>Measure only the artwork you want visible, excluding any unwanted paper border.</p><div class="fields"><label id="heightLabel">Height<span class="measure"><input id="artH" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label><span class="times">×</span><label id="widthLabel">Width<span class="measure"><input id="artW" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label></div><p>Rotate the dial or tap a number to type.</p></form><canvas id="loupe" width="224" height="224" hidden></canvas><div id="preview"><canvas id="canvas" aria-label="Artwork preview"></canvas><div id="canvasHandles" hidden><button type="button" data-edge="left" aria-label="Resize canvas width from left"></button><button type="button" data-edge="right" aria-label="Resize canvas width from right"></button><button type="button" data-edge="top" aria-label="Resize canvas height from top"></button><button type="button" data-edge="bottom" aria-label="Resize canvas height from bottom"></button></div></div><p id="hint" aria-live="polite">Choose 2D or 3D artwork</p><div id="status" role="status"></div></section><nav id="dial" aria-label="Radial controls"><span id="pointer">▾</span><div id="outer" class="ring"></div><div id="inner" class="ring"></div><div id="orientationRing" class="ring" hidden></div><div id="homeMode"><div id="homeRing" class="ring"></div></div></nav><button id="confirmSize" hidden aria-label="Confirm artwork dimensions">✓</button><button id="back" hidden aria-label="Back to home"><span class="rotating-mark">‹</span></button><input id="import" type="file" accept="image/*" hidden><input id="camera" type="file" accept="image/*" capture="environment" hidden></main>
+#app.desktop-ui #dial{display:none!important}#app.desktop-ui.home-desktop,#app.desktop-ui.desktop-size{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "work"}#desktopStart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px auto 0;width:min(440px,100%)}#desktopStart button{background:#203732;border:1px solid #49665d;border-radius:12px;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:22px;color:#e5f4ef}#desktopStart button:hover{background:#35534c;border-color:#bce7d8}#desktopStart svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.5}#desktopStart small{font-size:12px;font-weight:400;color:#a4beb6;line-height:1.4}#app.desktop-ui #confirmSize{width:auto;min-width:90px;padding:0 16px;border-radius:7px;font-size:14px;background:#35534c}#app.desktop-ui header{padding-right:120px}#app.desktop-ui #sizeForm{width:min(460px,100%)}#app.desktop-ui #sizeForm .measure{border:1px solid #49665d;border-radius:8px;padding:12px;background:#203732}#app.desktop-ui #sizeForm label.selected .measure{border:1px solid #bce7d8}#app.desktop-ui #sizeForm input{appearance:auto;-moz-appearance:auto;text-align:center}#app.desktop-ui #sizeForm input::-webkit-inner-spin-button,#app.desktop-ui #sizeForm input::-webkit-outer-spin-button{-webkit-appearance:auto}#app.desktop-ui #sizeForm .times{margin-top:24px}@media(max-width:760px){#app.desktop-ui{grid-template-columns:126px minmax(0,1fr) 126px}#app.desktop-ui .desktop-panel:not([hidden]){padding:10px 7px}#app.desktop-ui .desktop-panel button{font-size:11px;padding:5px}#app.desktop-ui #workspace{padding:8px}}
+/* v0.26: temporary, paint-only Aurora material comparison. */
+:root{
+ --aurora-bg:radial-gradient(ellipse at 12% 0%,#247b78 0%,transparent 58%),linear-gradient(145deg,#146b65 0%,#15445e 49%,#171d40 100%);
+ --aurora-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+ --mat-text:#e8f7f8;--mat-muted:#b8d5de;--mat-active:#c6fff2;--mat-focus:#91ffe4;
+}
+body{background:var(--aurora-bg);color:var(--mat-text)}
+#app{background:var(--aurora-bg);isolation:isolate}
+#app:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--aurora-grain);opacity:.055;mix-blend-mode:soft-light}
+#brand p,#hint,#status,#sizeForm label,#sizeForm p,#sizeForm .measure span,#sizeForm .times,.desktop-panel h3,#desktopStart small{color:var(--mat-muted)}
+#brand>svg{stroke:var(--mat-active)}
+.item{color:var(--mat-muted);text-shadow:0 1px 2px #07172599}
+.item.active{color:var(--mat-active);text-shadow:0 0 9px #91ffe438,0 1px 2px #071725bb}
+#pointer{color:var(--mat-focus)}
+button:focus-visible,select:focus-visible,.item:focus-within{outline-color:var(--mat-focus)}
+.item.active svg.layoutGlyph{fill:#91ffe425}
+#materialSelector{margin:22px auto 4px;width:min(340px,100%);padding:0 4px}
+.material-caption{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mat-muted);margin-bottom:8px}
+.material-choices{display:flex;gap:7px;padding:5px;border-radius:12px;background:#102c42aa;box-shadow:inset 2px 3px 7px #06172966,inset -2px -2px 6px #75bdc522}
+.material-choices button{flex:1;min-width:0;min-height:42px;border:0;border-radius:8px;background:transparent;color:var(--mat-muted);font-size:12px;padding:7px;line-height:1.2}
+.material-choices button[aria-pressed=true]{font-weight:600;color:var(--mat-active)}
+#app.desktop-ui #desktopStart{margin-top:22px}
+@media(max-height:480px){#materialSelector{margin:8px auto 0}.material-choices button{min-height:34px}}
+html.phone-portrait #app.phone-sideways #materialSelector{margin:8px auto 0}
+/* DARK anodized metal: fine matte grain rather than chrome or bright silver. */
+html[data-material=aluminum]{
+ --metal-face:linear-gradient(145deg,#214e56 0%,#183c4c 34%,#102b40 70%,#15283f 100%);
+ --metal-middle:linear-gradient(145deg,#1b4350,#143246 55%,#102338);
+ --metal-bottom:linear-gradient(145deg,#173a47,#112a3d 65%,#0d2034);
+ --metal-edge:#60969c70;
+ --metal-grain:var(--aurora-grain);
+}
+html[data-material=aluminum] #outer,html[data-material=aluminum] #homeRing{
+ background-image:var(--metal-grain),var(--metal-face);background-blend-mode:soft-light,normal;
+ border-color:var(--metal-edge);box-shadow:inset 0 1px 2px #a9e1df55,inset 0 -3px 10px #06172888,0 -1px 4px #05182966,0 5px 12px #071b2c99;
+}
+html[data-material=aluminum] #outer:before{background:none;inset:4px;border:1px solid #9dd1d125}
+html[data-material=aluminum] #inner,html[data-material=aluminum] #dial.collage-dials #inner{background-image:var(--metal-grain),var(--metal-middle);background-blend-mode:soft-light,normal;border-color:#53879177;box-shadow:inset 0 1px 2px #9bd5d944,0 -2px 5px #061625aa}
+html[data-material=aluminum] #orientationRing,html[data-material=aluminum] #homeRing:after{background-image:var(--metal-grain),var(--metal-bottom);background-blend-mode:soft-light,normal;border:1px solid #45707c77;box-shadow:inset 0 1px 2px #91c1ca33,0 -2px 6px #06162599}
+html[data-material=aluminum] .separator{background:#b4dce329}
+html[data-material=aluminum] #back,html[data-material=aluminum] #confirmSize,html[data-material=aluminum] #app.desktop-ui #confirmSize,html[data-material=aluminum] #desktopStart button,html[data-material=aluminum] .desktop-panel button,html[data-material=aluminum] .desktop-file,html[data-material=aluminum] .material-choices button[aria-pressed=true]{background-image:var(--metal-grain),var(--metal-face);background-blend-mode:soft-light,normal;border:1px solid var(--metal-edge);color:var(--mat-text);box-shadow:inset 0 1px 1px #b5e5e144,0 3px 6px #061b2a88}
+html[data-material=aluminum] .desktop-panel button.active,html[data-material=aluminum] .material-choices button[aria-pressed=true]{border-color:#91ffe49c;color:var(--mat-active)}
+html[data-material=aluminum] #app.desktop-ui header,html[data-material=aluminum] #app.desktop-ui .desktop-panel{background:linear-gradient(145deg,#153b49,#112a3e);border-color:#62919e33}
+html[data-material=aluminum] #sizeForm .measure{background:#102c40aa;border-color:#76a5af70}
+html[data-material=aluminum] #sizeForm label.selected .measure{border-color:#91ffe4}
+html[data-material=aluminum] #canvasHandles button:after{background:linear-gradient(130deg,#bce8e3,#6ca5ad);border:1px solid #406f7c}
+/* NEUMORPHISM: same Aurora hues, alternating raised / recessed / raised.
+   Geometry and hit targets stay identical; no borders or separator lines. */
+html[data-material=neumorphic]{
+ --neu-face:linear-gradient(145deg,#24636c 0%,#205368 48%,#1c3655 100%);
+ --neu-raised:inset 0 4px 12px #9dd9d326,inset 0 -5px 14px #0a20384d,0 -4px 12px #77d1cb35,0 6px 13px #081a3373;
+ --neu-inset:inset 5px 7px 16px #091d386b,inset -5px -6px 15px #80c8ce38;
+ --neu-button: -3px -3px 9px #79c9cb30,4px 5px 10px #091d386b,inset 0 2px 5px #a2e5dd1c;
+ --neu-pressed:inset 3px 4px 9px #091d3880,inset -3px -3px 9px #8ad6d42e;
+}
+html[data-material=neumorphic] #outer,html[data-material=neumorphic] #homeRing{background:var(--neu-face);border-color:transparent;box-shadow:var(--neu-raised)}
+html[data-material=neumorphic] #outer:before{display:none}
+html[data-material=neumorphic] #inner,html[data-material=neumorphic] #dial.collage-dials #inner{background:var(--neu-face);border-color:transparent;box-shadow:var(--neu-inset)}
+html[data-material=neumorphic] #orientationRing{background:var(--neu-face);border-color:transparent;box-shadow:var(--neu-raised)}
+html[data-material=neumorphic] #homeRing:after{background:var(--neu-face);border:0;box-shadow:var(--neu-inset)}
+html[data-material=neumorphic] .separator{visibility:hidden}
+html[data-material=neumorphic] .item{text-shadow:none}
+html[data-material=neumorphic] .item.active{text-shadow:0 1px 3px #091d3866}
+html[data-material=neumorphic] #back,html[data-material=neumorphic] #confirmSize,html[data-material=neumorphic] #app.desktop-ui #confirmSize,html[data-material=neumorphic] #desktopStart button,html[data-material=neumorphic] .desktop-panel button,html[data-material=neumorphic] .desktop-file{background:var(--neu-face);border-color:transparent;box-shadow:var(--neu-button);color:var(--mat-text)}
+html[data-material=neumorphic] #back:active,html[data-material=neumorphic] #confirmSize:active,html[data-material=neumorphic] #desktopStart button:active,html[data-material=neumorphic] .desktop-panel button.active,html[data-material=neumorphic] .desktop-panel button:active,html[data-material=neumorphic] .material-choices button[aria-pressed=true]{background:var(--neu-face);box-shadow:var(--neu-pressed);border-color:transparent;color:var(--mat-active)}
+html[data-material=neumorphic] #app.desktop-ui header,html[data-material=neumorphic] #app.desktop-ui .desktop-panel{background:var(--neu-face);border-color:transparent;box-shadow:var(--neu-raised)}
+html[data-material=neumorphic] #sizeForm .measure,html[data-material=neumorphic] #app.desktop-ui #sizeForm .measure{background:var(--neu-face);border-color:transparent;box-shadow:var(--neu-pressed);border-radius:9px}
+html[data-material=neumorphic] #sizeForm label.selected .measure{border-color:transparent;box-shadow:inset 3px 4px 9px #091d3880,inset -3px -3px 9px #9ce4dc4d}
+html[data-material=neumorphic] #canvasHandles button:after{background:linear-gradient(145deg,#a5d4d2,#659da8);border-color:transparent;box-shadow:-2px -2px 5px #a5e8df55,2px 3px 6px #091d3877}
+html[data-material=neumorphic] .material-choices{background:var(--neu-face);box-shadow:var(--neu-inset)}
+/* Keep actual artwork and export pixels unaffected. */
+#canvas{box-shadow:0 5px 18px #071a2b38}
+</style></head><body><main id="app"><header><span id="title"></span><span style="font-size:12px;color:#a4beb6">v0.26</span></header><aside id="desktopLeft" class="desktop-panel" hidden></aside><aside id="desktopRight" class="desktop-panel" hidden></aside><section id="workspace"><div id="brand"><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#b2d8cf" stroke-width="2.5"><path d="M25 9H9v16M39 9h16v16M55 39v16H39M25 55H9V39"/><path d="M19 43L32 19l13 24M24 34h16"/></svg><h1>ArtFrame</h1><p>Artwork photography & documentation</p><div id="materialSelector" role="group" aria-label="Temporary material comparison"><span class="material-caption">Material preview</span><div class="material-choices"><button type="button" data-material="aluminum" aria-pressed="true">Anodized aluminum</button><button type="button" data-material="neumorphic" aria-pressed="false">Neumorphism</button></div></div><div id="desktopStart" hidden></div></div><form id="sizeForm" hidden><h2>Artwork size</h2><p>Measure only the artwork you want visible, excluding any unwanted paper border.</p><div class="fields"><label id="heightLabel">Height<span class="measure"><input id="artH" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label><span class="times">×</span><label id="widthLabel">Width<span class="measure"><input id="artW" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label></div><p>Rotate the dial or tap a number to type.</p></form><canvas id="loupe" width="224" height="224" hidden></canvas><div id="preview"><canvas id="canvas" aria-label="Artwork preview"></canvas><div id="canvasHandles" hidden><button type="button" data-edge="left" aria-label="Resize canvas width from left"></button><button type="button" data-edge="right" aria-label="Resize canvas width from right"></button><button type="button" data-edge="top" aria-label="Resize canvas height from top"></button><button type="button" data-edge="bottom" aria-label="Resize canvas height from bottom"></button></div></div><p id="hint" aria-live="polite">Choose 2D or 3D artwork</p><div id="status" role="status"></div></section><nav id="dial" aria-label="Radial controls"><span id="pointer">▾</span><div id="outer" class="ring"></div><div id="inner" class="ring"></div><div id="orientationRing" class="ring" hidden></div><div id="homeMode"><div id="homeRing" class="ring"></div></div></nav><button id="confirmSize" hidden aria-label="Confirm artwork dimensions">✓</button><button id="back" hidden aria-label="Back to home"><span class="rotating-mark">‹</span></button><input id="import" type="file" accept="image/*" hidden><input id="camera" type="file" accept="image/*" capture="environment" hidden></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
+
+function setMaterialPreview(value){
+ const material=value==='neumorphic'?'neumorphic':'aluminum';
+ document.documentElement.dataset.material=material;
+ for(const b of $('materialSelector').querySelectorAll('[data-material]'))b.setAttribute('aria-pressed',String(b.dataset.material===material));
+ try{localStorage.setItem('artframe-material-preview',material)}catch(e){}
+}
+let initialMaterial='aluminum';try{initialMaterial=localStorage.getItem('artframe-material-preview')||'aluminum'}catch(e){}
+setMaterialPreview(initialMaterial);
+for(const b of $('materialSelector').querySelectorAll('[data-material]'))b.addEventListener('click',()=>setMaterialPreview(b.dataset.material));
+
 
 /* Keep a portrait-coordinate workspace on phones even when Safari rotates its viewport.
    Map pointer positions and bounding rectangles back to those coordinates. */
