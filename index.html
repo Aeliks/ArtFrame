@@ -119,7 +119,10 @@ html[data-material=aluminum] #canvasHandles button[data-edge=corner]{width:42px;
 html[data-material=aluminum] #canvasHandles button[data-edge=corner]:after{content:none}
 #canvasHandles button[data-edge=corner] svg{width:27px;height:27px;border-radius:7px;padding:3px;background:linear-gradient(145deg,#214e56,#102b40);box-shadow:0 2px 5px #061b2a99,inset 0 1px 1px #a5dcd755;fill:none;stroke:#e0fff7;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #canvasHandles button[data-edge=corner]:active svg{background:#326b76}
-#dial.two-collage-dials #outer .item:has(.layoutGlyph){width:76px;margin-left:-38px;transform-origin:38px calc(var(--diam)*.42 + 33px)}#dial.two-collage-dials #inner .item{width:72px;margin-left:-36px;transform-origin:36px calc(var(--inner)/2)}#dial.two-collage-dials #outer .item svg.layoutGlyph{width:35px;height:35px}</style></head><body><main id="app"><header><span id="title"></span><span style="font-size:12px;color:#a4beb6">v0.28</span></header><aside id="desktopLeft" class="desktop-panel" hidden></aside><aside id="desktopRight" class="desktop-panel" hidden></aside><section id="workspace"><div id="brand"><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#b2d8cf" stroke-width="2.5"><path d="M25 9H9v16M39 9h16v16M55 39v16H39M25 55H9V39"/><path d="M19 43L32 19l13 24M24 34h16"/></svg><h1>ArtFrame</h1><p>Artwork photography & documentation</p><div id="desktopStart" hidden></div></div><form id="sizeForm" hidden><h2>Artwork size</h2><p>Measure only the artwork you want visible, excluding any unwanted paper border.</p><div class="fields"><label id="heightLabel">Height<span class="measure"><input id="artH" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label><span class="times">×</span><label id="widthLabel">Width<span class="measure"><input id="artW" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label></div><p>Rotate the dial or tap a number to type.</p></form><canvas id="loupe" width="224" height="224" hidden></canvas><div id="preview"><canvas id="canvas" aria-label="Artwork preview"></canvas><div id="canvasHandles" hidden><button type="button" data-edge="corner" aria-label="Resize canvas proportions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M8 13V8h5M11 16h5v-5"/></svg></button></div></div><p id="hint" aria-live="polite">Choose 2D or 3D artwork</p><div id="status" role="status"></div></section><nav id="dial" aria-label="Radial controls"><span id="pointer">▾</span><div id="outer" class="ring"></div><div id="inner" class="ring"></div><div id="orientationRing" class="ring" hidden></div><div id="homeMode"><div id="homeRing" class="ring"></div></div></nav><button id="confirmSize" hidden aria-label="Confirm artwork dimensions">✓</button><button id="back" hidden aria-label="Back to home"><svg class="rotating-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><input id="import" type="file" accept="image/*" hidden><input id="camera" type="file" accept="image/*" capture="environment" hidden></main>
+#dial.two-collage-dials #outer .item:has(.layoutGlyph){width:76px;margin-left:-38px;transform-origin:38px calc(var(--diam)*.42 + 33px)}#dial.two-collage-dials #inner .item{width:72px;margin-left:-36px;transform-origin:36px calc(var(--inner)/2)}#dial.two-collage-dials #outer .item svg.layoutGlyph{width:35px;height:35px}/* Prevent native selection and iOS long-press callouts on editing surfaces. */
+#app,#workspace,#preview,#canvas,#dial,.ring,.item,#canvasHandles{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+#sizeForm input{user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+</style></head><body><main id="app"><header><span id="title"></span><span style="font-size:12px;color:#a4beb6">v0.29</span></header><aside id="desktopLeft" class="desktop-panel" hidden></aside><aside id="desktopRight" class="desktop-panel" hidden></aside><section id="workspace"><div id="brand"><svg width="72" height="72" viewBox="0 0 64 64" fill="none" stroke="#b2d8cf" stroke-width="2.5"><path d="M25 9H9v16M39 9h16v16M55 39v16H39M25 55H9V39"/><path d="M19 43L32 19l13 24M24 34h16"/></svg><h1>ArtFrame</h1><p>Artwork photography & documentation</p><div id="desktopStart" hidden></div></div><form id="sizeForm" hidden><h2>Artwork size</h2><p>Measure only the artwork you want visible, excluding any unwanted paper border.</p><div class="fields"><label id="heightLabel">Height<span class="measure"><input id="artH" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label><span class="times">×</span><label id="widthLabel">Width<span class="measure"><input id="artW" type="number" inputmode="decimal" min="0.01" max="10000" step="any" required value="0"><span>in.</span></span></label></div><p>Rotate the dial or tap a number to type.</p></form><canvas id="loupe" width="224" height="224" hidden></canvas><div id="preview"><canvas id="canvas" aria-label="Artwork preview"></canvas><div id="canvasHandles" hidden><button type="button" data-edge="corner" aria-label="Resize canvas proportions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l8 8M8 13V8h5M11 16h5v-5"/></svg></button></div></div><p id="hint" aria-live="polite">Choose 2D or 3D artwork</p><div id="status" role="status"></div></section><nav id="dial" aria-label="Radial controls"><span id="pointer">▾</span><div id="outer" class="ring"></div><div id="inner" class="ring"></div><div id="orientationRing" class="ring" hidden></div><div id="homeMode"><div id="homeRing" class="ring"></div></div></nav><button id="confirmSize" hidden aria-label="Confirm artwork dimensions">✓</button><button id="back" hidden aria-label="Back to home"><svg class="rotating-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button><input id="import" type="file" accept="image/*" hidden><input id="camera" type="file" accept="image/*" capture="environment" hidden></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -307,55 +310,53 @@ function selectHome(i,tap){const prev=homeIndex;homeIndex=Math.max(0,Math.min(1,
 function selectTool(i,tap=false){if(busy)return;if(mode==='3D'){if(stage3==='edit'){const next=clamp3(i,0,tools().length-1);if(next!==tool){tool=next;dialTick();resetGesture3();syncOuter3();status(tool===0?'Choose canvas orientation':tool===1?'Choose layout · drag dividers':tool===2?'Select photo · scroll to zoom':'Select photo · scroll to rotate')}render()}return}if(editing){if(tap)setCorrectionView(0);return}if(sizing){stopSizeSpin();document.activeElement?.blur();const prev=sizeAxis;sizeAxis=Math.max(0,Math.min(1,i));if(prev!==sizeAxis)dialTick();tool=sizeAxis;renderRing('inner',tools(),tool,28,selectTool);renderSizeDial();return}if(adjusting){status('Apply or cancel the crop first.');return}tool=Math.max(0,Math.min(tools().length-1,i));outerIndex=0;render()}
 function selectOption(i,tap){if(busy)return;if(mode==='3D'){if(stage3==='edit'){if(tool===0){selectOrientation3(clamp3(i,0,1));return}if(tool===1){const next=clamp3(i,0,layouts3.length-1);if(layouts3[next]!==template3){chooseTemplate3(layouts3[next]);dialTick()}outerIndex=next;render();return}const offset=i-outerIndex;if(offset)adjustPhoto3(offset);return}const old=outerIndex;outerIndex=clamp3(i,0,options().length-1);if(old!==outerIndex||tap)dialTick();action3(options()[outerIndex],tap);render();return}if(sizing){document.activeElement?.blur();setSize(sizeCenter+i);return}if(editing){setCorrectionView(i);return}const prev=outerIndex;outerIndex=Math.max(0,Math.min(options().length-1,i));if(prev!==outerIndex||tap)dialTick();const v=options()[outerIndex];if(tap){if(v==='Camera'||v==='Import')pick(v.toLowerCase());else if(v==='Clear'&&photos.length&&confirm('Remove all selected photos?')){revision++;photos=[];resetCorrection();outerIndex=0;status('Photos removed')}}render()}
 let sizeSpinFrame=0;
+function numericDialKind(){return sizing?'size':mode==='3D'&&stage3==='edit'&&tool>=2?(tool===2?'zoom':'rotate'):null}
+function numericDialStep(kind){return kind==='size'?63:32}
+function numericDialKey(){return sizing?'size:'+sizeAxis:mode==='3D'&&stage3==='edit'&&tool>=2?tool+':'+selected3:null}
+function numericAdvance(kind,dir){if(kind==='size'){const old=Math.round(sizeValue()),next=clamp3(old+dir,0,10000);if(old===next)return false;setSize(next,false);return true}const v=views3[selected3];if(!v)return false;const old=kind==='zoom'?v.zoom:v.angle||0;adjustPhoto3(dir,kind==='zoom'?2:3,false);return old!==(kind==='zoom'?v.zoom:v.angle||0)}
+function dialResidual(px,kind){const el=$('outer');el.style.transition='none';el.style.transform='translateX(-50%) rotate('+(px/numericDialStep(kind)*19.5)+'deg)'}
+function settleNumeric(px,kind){const el=$('outer');el.style.transition='';el.style.transform='translateX(-50%)';if(Math.abs(px)>.1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){el.getAnimations().forEach(a=>a.cancel());el.animate([{transform:'translateX(-50%) rotate('+(px/numericDialStep(kind)*19.5)+'deg)'},{transform:'translateX(-50%) rotate(0deg)'}],{duration:480,easing:'cubic-bezier(.453,0,.547,1)'})}}
+function advanceResidual(px,kind){const step=numericDialStep(kind);while(px>=step/2||px< -step/2){const dir=px<0?1:-1;if(!numericAdvance(kind,dir))return 0;px+=dir*step}return px}
+
 function stopSizeSpin(){if(sizeSpinFrame)cancelAnimationFrame(sizeSpinFrame);sizeSpinFrame=0;const el=$('outer');el.style.transition='';el.style.transform='translateX(-50%)'}
-function spinSize(velocity,residual=0){
- stopSizeSpin();if(Math.abs(velocity)<.65||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const axis=sizeAxis,el=$('outer');let last=performance.now(),carry=-residual,v=Math.max(-3.4,Math.min(3.4,velocity));
- function frame(now){if(!sizing||axis!==sizeAxis){stopSizeSpin();return}const dt=Math.min(32,now-last);last=now;carry-=v*dt;v*=Math.exp(-dt/420);
- while(Math.abs(carry)>=63){const dir=Math.sign(carry),old=Math.round(sizeValue()),next=Math.max(0,Math.min(10000,old+dir));if(next===old){stopSizeSpin();return}carry-=dir*63;setSize(next,false)}
- el.style.transition='none';el.style.transform='translateX(-50%) rotate('+(-carry/63*19.5)+'deg)';
- if(Math.abs(v)<.08){stopSizeSpin();return}sizeSpinFrame=requestAnimationFrame(frame)}
+function spinNumeric(kind,velocity,residual=0){
+ stopSizeSpin();if(Math.abs(velocity)<.65||matchMedia('(prefers-reduced-motion: reduce)').matches){settleNumeric(residual,kind);return}
+ const key=numericDialKey();let last=performance.now(),carry=residual,v=Math.max(-3.4,Math.min(3.4,velocity));
+ function frame(now){if(numericDialKey()!==key){stopSizeSpin();return}const dt=Math.min(32,now-last);last=now;carry=advanceResidual(carry+v*dt,kind);v*=Math.exp(-dt/420);dialResidual(carry,kind);
+ if(Math.abs(v)<.08){sizeSpinFrame=0;settleNumeric(carry,kind);return}sizeSpinFrame=requestAnimationFrame(frame)}
  sizeSpinFrame=requestAnimationFrame(frame)
 }
 function bindRing(id,getIndex,select,step){
- const el=$(id);let start=null,base=0,delta=0,sizeGesture=false,anchor=0,pointer=null,samples=[],stopTap=false;
+ const el=$(id);let start=null,base=0,delta=0,kind=null,anchor=0,pointer=null,samples=[],stopTap=false,residual=0,key=null;
  el.addEventListener('pointerdown',e=>{
   if(start!==null)return;unlockAudio();el.getAnimations().forEach(a=>a.cancel());start=logicalPoint(e).x;base=getIndex();delta=0;el.dragged=false;pointer=e.pointerId;
-  sizeGesture=sizing&&id==='outer';anchor=logicalPoint(e).x;samples=[[performance.now(),logicalPoint(e).x]];stopTap=false;
-  if(sizeGesture){stopTap=!!sizeSpinFrame;stopSizeSpin();el.setPointerCapture(e.pointerId)}else if(id==='outer'&&mode==='3D'&&stage3==='edit'&&tool>=2){el.setPointerCapture(e.pointerId)}
+  kind=id==='outer'?numericDialKind():null;key=kind?numericDialKey():null;anchor=start;samples=[[performance.now(),start]];stopTap=false;residual=0;
+  if(kind){stopTap=!!sizeSpinFrame;stopSizeSpin();el.setPointerCapture(e.pointerId)}
+  else if(id==='inner'&&sizeSpinFrame)stopSizeSpin();
  });
  el.addEventListener('pointermove',e=>{
-  if(start===null||e.pointerId!==pointer)return;delta=logicalPoint(e).x-start;
-  if(sizeGesture){
-   const now=performance.now();samples.push([now,logicalPoint(e).x]);samples=samples.filter(p=>now-p[0]<=120);
-   let distance=logicalPoint(e).x-anchor;
-   while(Math.abs(distance)>=63){const direction=distance<0?1:-1;anchor-=direction*63;el.dragged=true;const old=Math.round(sizeValue()),next=Math.max(0,Math.min(10000,old+direction));if(next!==old)setSize(next,false);distance=logicalPoint(e).x-anchor}
-   if(Math.abs(delta)>7)el.dragged=true;
-   const residual=Math.max(-1,Math.min(1,(logicalPoint(e).x-anchor)/63));el.style.transition='none';el.style.transform='translateX(-50%) rotate('+(residual*19.5)+'deg)';return;
-  }
-  if(id==='outer'&&mode==='3D'&&stage3==='edit'&&tool>=2){while(Math.abs(logicalPoint(e).x-anchor)>=32){const dir=logicalPoint(e).x<anchor?1:-1;anchor-=dir*32;el.dragged=true;adjustPhoto3(dir)}if(Math.abs(delta)>7)el.dragged=true;return}if(Math.abs(delta)>7){el.dragged=true;el.style.transition='none';el.style.transform='translateX(-50%) rotate('+delta*.18+'deg)'}
+  if(start===null||e.pointerId!==pointer)return;const x=logicalPoint(e).x;delta=x-start;
+  if(kind){if(numericDialKey()!==key)return;const now=performance.now();samples.push([now,x]);samples=samples.filter(p=>now-p[0]<=120);
+   residual=advanceResidual(residual+x-anchor,kind);anchor=x;if(Math.abs(delta)>7)el.dragged=true;dialResidual(residual,kind);return}
+  if(Math.abs(delta)>7){el.dragged=true;el.style.transition='none';el.style.transform='translateX(-50%) rotate('+delta*.18+'deg)'}
  });
  function end(e){
   if(start===null||(e.pointerId!==undefined&&e.pointerId!==pointer))return;
   start=null;el.style.transition='';
-  if(sizeGesture){
-   const wasDragged=el.dragged;el.style.transform='translateX(-50%)';
-   if(el.hasPointerCapture(pointer))el.releasePointerCapture(pointer);
-   if(e.type==='pointerup'){
-    if(wasDragged){const now=performance.now();samples.push([now,logicalPoint(e).x]);const first=samples.find(p=>now-p[0]<=85),last=samples[samples.length-1],prior=samples[samples.length-2];if(first&&prior&&now-prior[0]<=65&&last[0]-first[0]>=12){const velocity=(last[1]-first[1])/(last[0]-first[0]);spinSize(velocity,logicalPoint(e).x-anchor)}}
-    else if(!stopTap){const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.item');const items=Array.from(el.querySelectorAll('.item'));const i=items.indexOf(hit);if(i>=0){el.dragged=true;select(i,true)}}
-    if(stopTap)el.dragged=true;
-   }
-  }else if(el.dragged&&!(id==='outer'&&mode==='3D'&&stage3==='edit'&&tool>=2)){
-   let shift=Math.round(-delta*.18/(Number(el.dataset.step)||step));if(!shift&&Math.abs(delta)>22)shift=delta<0?1:-1;
-   el.dataset.drag=String(delta*.18);select(base+shift,false);el.style.transform='translateX(-50%)'
-  }
-  setTimeout(()=>el.dragged=false,350);
+  if(kind){const wasDragged=el.dragged;if(el.hasPointerCapture(pointer))el.releasePointerCapture(pointer);
+   if(numericDialKey()===key&&e.type==='pointerup'){
+    if(wasDragged){const now=performance.now(),x=logicalPoint(e).x;samples.push([now,x]);const first=samples.find(p=>now-p[0]<=85),prior=samples[samples.length-2];const velocity=first&&prior&&now-prior[0]<=65&&now-first[0]>=12?(x-first[1])/(now-first[0]):0;spinNumeric(kind,velocity,residual)}
+    else if(!stopTap){const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.item'),items=Array.from(el.querySelectorAll('.item')),i=items.indexOf(hit);settleNumeric(residual,kind);if(i>=0){el.dragged=true;select(i,true)}}
+    else settleNumeric(residual,kind);
+    if(stopTap)el.dragged=true
+   }else settleNumeric(residual,kind);
+  }else if(el.dragged){let shift=Math.round(-delta*.18/(Number(el.dataset.step)||step));if(!shift&&Math.abs(delta)>22)shift=delta<0?1:-1;el.dataset.drag=String(delta*.18);select(base+shift,false);el.style.transform='translateX(-50%)'}
+  setTimeout(()=>el.dragged=false,350)
  }
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);el.addEventListener('lostpointercapture',end);
- el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!sizeGesture)end(e)});
- el.addEventListener('wheel',e=>{e.preventDefault();unlockAudio();const direction=(e.deltaX||e.deltaY)>0?1:-1;if(sizing&&id==='outer'){stopSizeSpin();setSize(Math.round(sizeValue())+direction)}else select(getIndex()+direction,false)},{passive:false});
- el.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const direction=e.key==='ArrowRight'?1:-1;if(sizing&&id==='outer'){stopSizeSpin();setSize(Math.round(sizeValue())+direction)}else select(getIndex()+direction,false);el.querySelector('.active')?.focus()}});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!kind)end(e)});
+ el.addEventListener('wheel',e=>{e.preventDefault();unlockAudio();const dir=(e.deltaX||e.deltaY)>0?1:-1,k=id==='outer'?numericDialKind():null;if(k){stopSizeSpin();select(getIndex()+dir,false)}else select(getIndex()+dir,false)},{passive:false});
+ el.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const dir=e.key==='ArrowRight'?1:-1;if(id==='outer'&&numericDialKind())stopSizeSpin();select(getIndex()+dir,false);el.querySelector('.active')?.focus()}});
 }
 bindRing('homeRing',()=>homeIndex,selectHome,25);bindRing('inner',()=>tool,selectTool,28);bindRing('outer',()=>outerIndex,selectOption,24);bindRing('orientationRing',()=>orientation3,selectOrientation3,30);
 $('back').onclick=()=>{if(busy)return;stopSizeSpin();unlockAudio();dialTick();if(mode==='3D'&&stage3==='edit'){stage3='collect';tool=0;outerIndex=0;swap3=null;resetGesture3();status('Review photos · confirm to continue');render();return}if(editing){if(!commitDraft())return;startSize();return}if(sizing){sizing=false;editing=false;tool=0;outerIndex=0;status('Photo ready · tap next to enter dimensions');render();return}if(photos.length&&!confirm('Return home and discard these photos?'))return;revision++;photos=[];reset3();resetCorrection();sizing=false;editing=false;adjusting=false;artWidth=0;artHeight=0;endCorner();mode='';status('');render()};
@@ -374,7 +375,7 @@ function adjustOptions3(){const v=views3[selected3]||newView3(),a=tool===2?Math.
 function syncOuter3(){outerIndex=tool===0?orientation3:tool===1?Math.max(0,layouts3.indexOf(template3)):4}
 function syncAdjustmentLabel3(){}
 function refresh3Controls(){if(desktopMode())renderDesktop();else if(stage3==='edit'){syncOuter3();renderRing('outer',options(),outerIndex,tool>=2?19.5:24,selectOption)}}
-function adjustPhoto3(delta,kind=tool){const v=views3[selected3];if(!v)return;if(kind===2)v.zoom=clamp3(Math.round((v.zoom+delta*.1)*100)/100,.5,5);else v.angle=clamp3((v.angle||0)+delta*5,-180,180);dialTick();redraw3();refresh3Controls()}
+function adjustPhoto3(delta,kind=tool,animate=true){const v=views3[selected3];if(!v)return;if(kind===2)v.zoom=clamp3(Math.round((v.zoom+delta*.1)*100)/100,.5,5);else v.angle=clamp3((v.angle||0)+delta*5,-180,180);dialTick();redraw3();refresh3Controls();if(animate&&!desktopMode()&&kind===tool){settleNumeric(delta*numericDialStep(kind===2?'zoom':'rotate'),kind===2?'zoom':'rotate')}}
 
 function selectOrientation3(i){if(busy||mode!=='3D'||stage3!=='edit')return;const next=clamp3(i,0,1);if(next!==orientation3||Math.abs(ratio3-(next===1?3/4:4/3))>.001){orientation3=next;ratio3=next===1?3/4:4/3;resetGesture3();swap3=null;dialTick();status(orientations3[next]+' canvas')}if(tool===0)outerIndex=orientation3;render()}
 function reset3(){ratio3=4/3;orientation3=0;stage3='collect';template3='Main left';splits3={};views3=[];selected3=0;swap3=null;replace3=null}
@@ -438,7 +439,7 @@ function point3(e){const b=logicalRect(canvas);return {x:(logicalPoint(e).x-b.le
 function frameAt3(p,g){return g.frames.findIndex(r=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)}
 let pointers3=new Map(),gesture3=null;
 function resetGesture3(){pointers3.clear();gesture3=null}
-function down3(e){if(mode!=='3D'||!photos.length||busy)return;e.preventDefault();const p=point3(e),g=stage3==='collect'?collectionGeometry(canvas.width,canvas.height):geometry3(canvas.width,canvas.height);if(stage3==='collect'){const s=canvas.width/Math.max(1,logicalRect(canvas).width),i=g.frames.findIndex(r=>{const q=removePoint3(r,s);return Math.hypot(p.x-q.x,p.y-q.y)<=20*s});if(i>=0){gesture3={kind:'remove',i,p};canvas.setPointerCapture(e.pointerId);pointers3.set(e.pointerId,p);return}}canvas.setPointerCapture(e.pointerId);pointers3.set(e.pointerId,p);
+function down3(e){if(mode!=='3D'||!photos.length||busy)return;e.preventDefault();window.getSelection()?.removeAllRanges();stopSizeSpin();const p=point3(e),g=stage3==='collect'?collectionGeometry(canvas.width,canvas.height):geometry3(canvas.width,canvas.height);if(stage3==='collect'){const s=canvas.width/Math.max(1,logicalRect(canvas).width),i=g.frames.findIndex(r=>{const q=removePoint3(r,s);return Math.hypot(p.x-q.x,p.y-q.y)<=20*s});if(i>=0){gesture3={kind:'remove',i,p};canvas.setPointerCapture(e.pointerId);pointers3.set(e.pointerId,p);return}}canvas.setPointerCapture(e.pointerId);pointers3.set(e.pointerId,p);
  if(pointers3.size===2&&stage3==='edit'&&gesture3?.kind!=='divider'){const [a,b]=[...pointers3.values()],v=views3[selected3];gesture3={kind:'pinch',distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:v.zoom,frame:selected3};return}
  if(pointers3.size>1)return;
  if(stage3==='edit'&&swap3===null){const scale=canvas.width/Math.max(1,logicalRect(canvas).width),d=g.dividers.find(d=>d.axis==='x'?Math.abs(p.x-d.x)<16*scale&&Math.abs(p.y-d.y)<29*scale:Math.abs(p.y-d.y)<16*scale&&Math.abs(p.x-d.x)<29*scale);if(d){gesture3={kind:'divider',d};return}}
@@ -453,7 +454,7 @@ function move3(e){if(mode!=='3D'||!pointers3.has(e.pointerId)||!gesture3||busy)r
  else if(t.kind==='pinch'&&pointers3.size>=2){const [a,b]=[...pointers3.values()];views3[t.frame].zoom=clamp3(t.zoom*Math.hypot(a.x-b.x,a.y-b.y)/t.distance,.5,5)}redraw3()
 }
 function up3(e){if(!pointers3.has(e.pointerId))return;const t=gesture3;if(e.type==='pointerup'&&t?.kind==='swapdrag'){const i=frameAt3(point3(e),geometry3(canvas.width,canvas.height)),j=t.frame;if(i>=0&&i!==j){[photos[i],photos[j]]=[photos[j],photos[i]];[views3[i],views3[j]]=[views3[j],views3[i]];selected3=i;dialTick();status('Photos swapped')}resetGesture3();redraw3();refresh3Controls();return}if(e.type==='pointerup'&&stage3==='collect'&&t?.kind==='remove'){const p=point3(e),s=canvas.width/Math.max(1,logicalRect(canvas).width);if(Math.hypot(p.x-t.p.x,p.y-t.p.y)<16*s){photos.splice(t.i,1);views3.splice(t.i,1);splits3={};swap3=null;sync3();outerIndex=Math.min(outerIndex,options().length-1);dialTick();status('Photo removed');pointers3.delete(e.pointerId);resetGesture3();render();return}}pointers3.delete(e.pointerId);gesture3=null;if(!pointers3.size){resetGesture3();if(stage3==='edit'){redraw3();refresh3Controls()}}}
-canvas.addEventListener('pointerdown',down3);canvas.addEventListener('pointermove',move3);canvas.addEventListener('pointerup',up3);canvas.addEventListener('pointercancel',up3);canvas.addEventListener('lostpointercapture',up3);
+canvas.addEventListener('contextmenu',e=>e.preventDefault());canvas.addEventListener('selectstart',e=>e.preventDefault());canvas.addEventListener('dragstart',e=>e.preventDefault());canvas.addEventListener('pointerdown',down3);canvas.addEventListener('pointermove',move3);canvas.addEventListener('pointerup',up3);canvas.addEventListener('pointercancel',up3);canvas.addEventListener('lostpointercapture',up3);
 canvas.addEventListener('wheel',e=>{if(mode==='3D'&&stage3==='edit'&&photos.length&&!busy){e.preventDefault();const i=frameAt3(point3(e),geometry3(canvas.width,canvas.height));if(i>=0)selected3=i;const v=views3[selected3];v.zoom=clamp3(v.zoom*Math.exp(-e.deltaY*.002),.5,5);redraw3();refresh3Controls()}},{passive:false});
 function action3(v,tap){
  if(stage3==='edit'){const view=views3[selected3];if(!view)return;if(v!=='Swap')swap3=null;if(v==='Fit'||v==='Fill'){view.fit=v.toLowerCase();view.zoom=1;view.x=0;view.y=0;swap3=null;status(v+' selected photo')}else if(tap&&v==='Zoom +'){view.zoom=clamp3(view.zoom*1.2,1,5)}else if(tap&&v==='Zoom −'){view.zoom=clamp3(view.zoom/1.2,1,5)}else if(tap&&v==='Swap'){swap3=selected3;status('Tap a different frame to swap photos')}return}
